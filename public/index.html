@@ -687,7 +687,7 @@ function barras(sel, serie, metaD) {
   const tip = $('#tip');
   svg.querySelector('#hitb').onmousemove = (e) => {
     const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left - pl) / slot))), p = serie[i];
-    if (p.libre) { tip.hidden = false; tip.style.left = Math.min(e.clientX + 14, innerWidth - 200) + 'px'; tip.style.top = e.clientY - 70 + 'px'; tip.innerHTML = `<b>Día ${p.dia}</b><br>Domingo: no cuenta`; return; }
+    if (p.libre && !p.venta) { tip.hidden = false; tip.style.left = Math.min(e.clientX + 14, innerWidth - 200) + 'px'; tip.style.top = e.clientY - 70 + 'px'; tip.innerHTML = `<b>Día ${p.dia}</b><br>Domingo: no suma a la meta diaria`; return; }
     const dif = p.venta == null ? '' : p.venta >= p.meta ? '<br>✓ Llegó a la meta' : `<br>Faltó ${S(p.meta - p.venta)}`;
     tip.hidden = false; tip.style.left = Math.min(e.clientX + 14, innerWidth - 200) + 'px'; tip.style.top = e.clientY - 70 + 'px';
     tip.innerHTML = `<b>Día ${p.dia}</b><br>Vendió: ${p.venta == null ? 'aún no' : S(p.venta)}${dif}`;

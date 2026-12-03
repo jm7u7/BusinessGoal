@@ -35,17 +35,20 @@ function leerBody(req) {
 async function resumen(anio, mes, sedes, incluirHoy) {
   const hoy = incluirHoy ? hoyLocal() : hoyLima(-1);
   const dias = await ventasDiarias(anio, mes, sedes, hoy);
-  const libre = () => false; // ningún día se excluye de la meta
+  // Regla del negocio (igual que el panel de citas): la meta diaria = meta del mes / días de lunes a sábado.
+  // Los domingos no suman días a la meta, pero lo que se venda en domingo sí cuenta como vendido. Feriados cuentan como laborables.
+  const libre = (f) => new Date(f + 'T12:00:00Z').getUTCDay() === 0;
   const n = dias.filter((d) => !libre(d.fecha)).length; // días que cuentan para la meta
   const meta = await metaMes(anio, mes, sedes);
   const metaDiaria = n ? meta / n : 0;
   let acum = 0, cont = 0, diasTrans = 0;
   const serie = dias.map((d) => {
     const esLibre = libre(d.fecha), pasado = d.fecha <= hoy;
-    if (!esLibre) { cont++; if (pasado) { acum += d.venta || 0; diasTrans++; } }
+    if (pasado) acum += d.venta || 0;
+    if (!esLibre) { cont++; if (pasado) diasTrans++; }
     return {
       dia: d.dia, fecha: d.fecha, libre: esLibre,
-      venta: esLibre || !pasado ? null : d.venta,
+      venta: !pasado ? null : d.venta,
       acumulada: pasado ? acum : null,
       metaAcum: metaDiaria * cont, meta: esLibre ? 0 : metaDiaria,
     };
@@ -58,7 +61,7 @@ async function resumen(anio, mes, sedes, incluirHoy) {
     const cfg = PAQUETE_SEDE[s.id];
     let sesiones = 0;
     for (const [fecha, porCod] of Object.entries(lm)) {
-      if (fecha > hoy || libre(fecha)) continue;
+      if (fecha > hoy) continue;
       for (const c of s.codigos) sesiones += (porCod[c] && porCod[c][cfg.tipo]) || 0;
     }
     return { id: s.id, nombre: s.nombre, sesiones, meta: cfg.meta, tipo: cfg.tipo };
@@ -68,7 +71,7 @@ async function resumen(anio, mes, sedes, incluirHoy) {
   for (const x of await paquetesDetalle(anio, mes)) {
     const s = SEDES.find((q) => q.codigos.includes(x.cod));
     const cfg = s && PAQUETE_SEDE[s.id];
-    if (!cfg || !sedes.includes(s.id) || x.tipo !== cfg.tipo || x.fecha > hoy || libre(x.fecha)) continue;
+    if (!cfg || !sedes.includes(s.id) || x.tipo !== cfg.tipo || x.fecha > hoy) continue;
     detalle.push({ fecha: x.fecha, sede: s.nombre, tipo: x.tipo, producto: x.producto, cant: x.cant, monto: x.monto, doc: x.doc });
   }
   const laser = porSede.length ? { total: porSede.reduce((t, x) => t + x.sesiones, 0), meta: porSede.reduce((t, x) => t + x.meta, 0), porSede, detalle } : null;
@@ -142,4 +145,4 @@ async function api(req, res, url) {
 }
 
 
-module.exports = { api, json };
+module.exports = { api, json, resumen };
