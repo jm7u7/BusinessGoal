@@ -13,7 +13,7 @@ const SEDES = [
 // Solo las sedes de esta lista tienen meta de sesiones. San Isidro (Paz Soldán) y One NO llevan meta ni contabilizan nada
 // (tienen el área de fisioterapia como tal). Para agregar una sede: sedeId: { tipo: 'L' o 'F', meta: n }.
 const PAQUETE_SEDE = {
-  lince: { tipo: 'L', meta: 5 }, losolivos: { tipo: 'L', meta: 5 }, sanmiguel: { tipo: 'L', meta: 5 },
+  lince: { tipo: 'L', meta: 6 }, losolivos: { tipo: 'L', meta: 6 }, sanmiguel: { tipo: 'L', meta: 6 },
 };
 
 const diasDelMes = (a, m) => new Date(a, m, 0).getDate();
