@@ -275,6 +275,26 @@ svg.ch{width:100%;display:block;margin-top:10px;overflow:visible}
   .bar .ctr .bi svg{width:30px;height:30px}
   .bar .ctr.spin .bi svg{animation:sp .7s}
 }
+/* celular: cabecera compacta y ordenada (logo, fecha, saludo; días y meta lado a lado; luego las cifras) */
+@media (max-width:700px){
+  main{padding:4px 14px 128px}
+  .mlogo{width:96px;margin:8px 0 4px}
+  .hero{flex-direction:column;align-items:stretch;gap:12px}
+  .hero small{font-size:13px;line-height:1.3}
+  .hero h1{font-size:26px}
+  .chipsede{font-size:13px;padding:4px 12px;margin-bottom:6px}
+  .rt{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:0}
+  .dias,.next{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:12px 14px;border-radius:22px;min-width:0}
+  .dias,.next{align-items:flex-start;text-align:left}
+  .dias b,.next b{font-size:28px;grid-row:auto;line-height:1.1}
+  .dias small,.next small{font-size:10.5px;letter-spacing:.08em}
+  .dias small,.dias span,.next span{text-align:left}
+  .dias span,.next span{font-size:11.5px;line-height:1.25}
+  .stats{gap:10px}
+  .st{padding:14px}.st b{font-size:24px}
+  .st.main{padding:18px}.st.main b{font-size:36px}
+  .sec{padding:16px 14px 12px}
+}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 @media (max-width:1000px) and (prefers-reduced-motion:no-preference){
   .bar .ctr::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--lime);animation:ring 2.4s infinite}
